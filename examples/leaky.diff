@@ -1,0 +1,17 @@
+diff --git a/config.ts b/config.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/config.ts
++++ b/config.ts
+@@ -1,2 +1,3 @@
+ export const region = "eu-central-1";
++export const awsKey = "AKIAIOSFODNN7EXAMPLE";
+ export const port = 3000;
+diff --git a/.env b/.env
+index 9a8b7c6..1f2e3d4 100644
+--- a/.env
++++ b/.env
+@@ -1,3 +1,3 @@
+ APP_NAME=demo
+-DB_PASSWORD="oldsecret123"
++DB_PASSWORD="hunter2hunter2"
+ DEBUG=false

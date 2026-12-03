@@ -1,0 +1,16 @@
+{
+  "name": "secret-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find passwords and keys added in a git diff",
+  "bin": {
+    "secret-finder": "./secret-finder.ts"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4"
+  }
+}
