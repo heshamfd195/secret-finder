@@ -40,5 +40,10 @@ Typescript
 
 ## Who did what
 
+I set the scope, made these decisions, wrote the skeleton and the example,
+and reviewed and fixed the code.
+Claude gave me options, wrote the function bodies and regexes, and a first
+draft of the tests and the run instructions.
+
 ## Bugs I fixed
 ```

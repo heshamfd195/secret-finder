@@ -78,30 +78,42 @@ Claude: Agreed to start with secret-finder.ts. Proposed its skeleton in chat (2 
 Me: Now you can see the secret finder ts file. I have give you a kind of a boilerplate where you can look how the things will be.
 Claude: Read the boilerplate. Pointed out what it needs before the functions get filled in (exports for the test, the import.meta.main guard, AWS "secret key" vs "access key"). Changed nothing; asked to go ahead with parseDiff.
 
-## 19 · 2026-12-03 17:39
+## 19 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: go ahead with parseDiff
 Claude: Filled in and exported parseDiff, and replaced "(main)" with `if (import.meta.main) main();`. Ran node --test (0 tests yet, passes) and parseDiff on a sample diff: lines 11 and 12 of config.py are correct, and the removed line, the binary file and the deleted file are skipped.
 
-## 20 · 2026-12-03 17:42
+## 20 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: quoted values only, go ahead with scan
 Claude: Filled in RULES (AWS access key, GitHub token, private key, and the keyword rule with quoted values only) and scan, exported, with the secret masked to at most 4 characters + "****". Ran node --test (0 tests, passes) and scan on 9 sample lines: 6 found, the unquoted call, the `==` comparison and the clean line not flagged.
 
-## 21 · 2026-12-03 17:45
+## 21 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: work with readFileSync and execFileSync
 Claude: Filled in and exported getDiff: file/stdin with readFileSync; --commit (git show --format=) and --working (git diff HEAD) with execFileSync, an argument list and maxBuffer 50 MB. A hash starting with "-" is rejected. Checked all modes: file, stdin and --commit HEAD work, bad input gives an error, and --working gives 0 lines because all the new files are untracked (the known limit).
 
-## 22 · 2026-12-03 17:48
+## 22 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: exit 2 on errors, go ahead with main
 Claude: Filled in main: getDiff → parseDiff → scan, prints "file:line  reason  secret", summary on stderr, exit 0 clean / 1 found / 2 error (via process.exitCode). Ran the CLI end to end: file and stdin find the AWS key (line 2) and password (line 3) with exit 1, a clean commit gives exit 0, and a missing file, bad hash or no args give exit 2.
 
-## 23 · 2026-12-03 17:50
+## 23 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: why the code still have the issue of import
 Claude: Checked the VS Code diagnostics: all 6 errors (node:fs, node:child_process, process, import.meta.main) come from missing Node type definitions (@types/node), not from the code. Node runs it fine. Explained the fix and asked before adding a package, since your rules say "no packages".
 
-## 24 · 2026-12-03 17:53
+## 24 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: go with option 1, add @types/node
 Claude: Added package.json (type module, test = node --test), tsconfig.json (strict, noEmit, types node), .gitignore (node_modules/) and installed @types/node@24 as a dev dependency. A one-off `tsc --noEmit` check passes with 0 errors; npm test and the CLI still work. VS Code needs a TS server restart to drop the old errors.
 
-## 25 · 2026-12-03 17:58
+## 25 · 2026-12-03 17:36-17:47 (exact time not recorded)
 Me: Create a structure of how would a leaky diff would look like. Can you check it, or I mean make it a proper test so we can run and check it?
 Claude: Turned your outline in examples/leaky.diff into a real diff (index lines, real @@ headers, removed and added DB_PASSWORD quoted so the keyword rule applies). Wrote secret-finder.test.ts with 3 tests: right findings/file/line, removed lines ignored, clean diff gives none. All 3 pass, the CLI on leaky.diff exits 1, tsc is clean. Broke the line counting in a scratch copy and the first test failed, so the tests do catch that bug.
+
+## 26 · 2026-12-03 17:47
+Me: The test is passed
+Claude: Confirmed the build step is done. Listed what's left for Submit (README, your DECISIONS.md sections, commit and push) and offered to write the README next.
+
+## 27 · 2026-12-03 17:51
+Me: Can you write the clear readme? I added some notes so you can extend it or make it a better visually. Or also please, write also a one failed case, a failed test that show the thing. It is possible, we have a time.
+Claude: Wrote the README from your notes: run commands, real example output, exit codes 0/1/2, rules and tests tables, and "where it fails" grouped and extended. Added a 4th test that fails on purpose (unquoted .env password missed), marked todo so npm test still exits 0. Checked a README claim about file names with spaces in a test repo: it was wrong (spaces work), so the line now names non-ASCII file names instead.
+
+## 28 · 2026-12-03 17:51
+Me: commit and push it
+Claude: Ran the tests (3 pass, 1 todo), then committed the README, the known-limit test, your "Who did what" in DECISIONS.md and this log, and pushed to origin/main.

@@ -30,3 +30,17 @@ test("a clean diff gives no findings", () => {
   ].join("\n");
   assert.deepEqual(scan(parseDiff(clean)), []);
 });
+
+// Known limit, kept on purpose as a failing test. "todo" means node --test
+// shows it as failing but the run still passes. It passes once the keyword
+// rule also accepts unquoted values.
+test("KNOWN LIMIT: misses an unquoted .env password", { todo: "keyword rule needs quotes" }, () => {
+  const env = [
+    "diff --git a/.env b/.env",
+    "--- a/.env",
+    "+++ b/.env",
+    "@@ -0,0 +1 @@",
+    "+DB_PASSWORD=hunter2hunter2",
+  ].join("\n");
+  assert.equal(scan(parseDiff(env)).length, 1);
+});
